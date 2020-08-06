@@ -19,7 +19,7 @@ Create a new tag of the master (or other) branch using the new version number, a
 
 In order to publish to the WordPress SVN repository, you must have valid credentials to authenticate and write to the repository.
 
-The committers are listed in the [Plugin Advanced](https://wordpress.org/plugins/weforms/advanced/) page; currently includes BoldGrid (boldgrid), Brad Markle (bwmarkle), Joe Cartonia (joemoto), Rafael Ramos (rramo012), Tareq Hasan (tareq1988).
+The committers are listed in the [Plugin Advanced](https://wordpress.org/plugins/weforms/advanced/) page.
 
 1. In SSH, run the `plugin-deploy.sh` bash script with an optional SVN comment.
 ```
