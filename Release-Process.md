@@ -2,6 +2,8 @@
 
 All work committed should be on a new branch, submitted in a pull request to be merged into the [master branch](https://github.com/BoldGrid/weforms/tree/master).  If there is a bug fix to be released ahead of the pending items in the master branch, then tag the patch branch, use it for the deployment, and then merge it into the master branch.
 
+For help with Git and GitHub, please go to [Working-with-Git-and-GitHub](https://github.com/BoldGrid/weforms/wiki/Working-with-Git-and-GitHub).
+
 ## Bump version and changelog
 
 The following files are updated with changelog information and version numbers:
@@ -21,7 +23,7 @@ The committers are listed in the [Plugin Advanced](https://wordpress.org/plugins
 
 1. In SSH, run the `plugin-deploy.sh` bash script with an optional SVN comment.
 ```
-[user@host ~]$ plugin-deploy.sh "Patch release"
+[ferris@bueller weforms](master)$ plugin-deploy.sh "Patch release"
 ```
 
 ## Documentation
