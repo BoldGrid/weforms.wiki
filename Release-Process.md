@@ -11,6 +11,16 @@ The following files are updated with changelog information and version numbers:
 * weforms.php
 * package.json
 
+## Run the build process
+
+```
+[ferris@bueller weforms](master)$ grunt release
+```
+
+```
+[ferris@bueller weforms](master)$ git commit -am 'Build for release'
+```
+
 ## Tag the release
 
 Create a new tag of the master (or other) branch using the new version number, and push it up to GitHub.
