@@ -31,6 +31,14 @@ In order to publish to the WordPress SVN repository, you must have valid credent
 
 The committers are listed in the [Plugin Advanced](https://wordpress.org/plugins/weforms/advanced/) page.
 
+If you do not have a local copy of the SVN repo, then checkout the remote copy using the following commands:
+```
+mkdir -p ~/svn/wp-plugins/weforms
+cd ~/svn/wp-plugins/
+svn checkout https://plugins.svn.wordpress.org/weforms
+cd ~/svn/wp-plugins/weforms/
+```
+
 1. In SSH, run the `plugin-deploy.sh` bash script with an optional SVN comment.
 ```
 [ferris@bueller weforms](master)$ ./plugin-deploy.sh "Patch release"
