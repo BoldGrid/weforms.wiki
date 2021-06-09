@@ -36,10 +36,9 @@ If you do not have a local copy of the SVN repo, then checkout the remote copy u
 mkdir -p ~/svn/wp-plugins/weforms
 cd ~/svn/wp-plugins/
 svn checkout https://plugins.svn.wordpress.org/weforms
-cd ~/svn/wp-plugins/weforms/
 ```
 
-1. In SSH, run the `plugin-deploy.sh` bash script with an optional SVN comment.
+1. In SSH, change to your Git repo directory and run the `plugin-deploy.sh` bash script with an optional SVN comment.
 ```
 [ferris@bueller weforms](master)$ ./plugin-deploy.sh "Patch release"
 ```
