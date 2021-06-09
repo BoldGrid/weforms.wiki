@@ -33,7 +33,7 @@ The committers are listed in the [Plugin Advanced](https://wordpress.org/plugins
 
 1. In SSH, run the `plugin-deploy.sh` bash script with an optional SVN comment.
 ```
-[ferris@bueller weforms](master)$ plugin-deploy.sh "Patch release"
+[ferris@bueller weforms](master)$ ./plugin-deploy.sh "Patch release"
 ```
 
 ## Documentation
