@@ -21,7 +21,7 @@ The following files are updated with changelog information and version numbers:
 [ferris@bueller weforms](master)$ git commit -am 'Build for release'
 ```
 ## Testing Release
-Once all branches are merged and zips are created, test to make sure major functionality of the plugin is working such as submitting, editing, and creating forms. These tests should be done with script debug set to false. This will ensure that all minified files are working as expected.
+Once all branches are merged and release zips are created via grunt, test to make sure major functionality of the plugin is working such as submitting, editing, and creating forms. These tests should be done with script debug set to false. This will ensure that all files were concatenated and minified correctly and are working.
 
 ## Tag the release
 
