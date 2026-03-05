@@ -1,52 +1,149 @@
-## Merging branches
+# Release Process
 
-All work committed should be on a new branch, submitted in a pull request to be merged into the [master branch](https://github.com/BoldGrid/weforms/tree/master).  If there is a bug fix to be released ahead of the pending items in the master branch, then tag the patch branch, use it for the deployment, and then merge it into the master branch.
+## Prerequisites
 
-For help with Git and GitHub, please go to [Working-with-Git-and-GitHub](https://github.com/BoldGrid/weforms/wiki/Working-with-Git-and-GitHub).
+Before starting, ensure you have the following installed and available:
 
-## Bump version and changelog
+- **Node.js / Yarn** — used to install build dependencies
+- **Git** — for tagging and pushing
+- **GitHub CLI (`gh`)** — for uploading release assets
+- **SVN** — for deploying to WordPress.org
 
-The following files are updated with changelog information and version numbers:
-* readme.txt
-* weforms.php
-* package.json
+You will also need:
+- Write access to the GitHub repository
+- Valid WordPress.org credentials with commit access to the [weforms plugin](https://wordpress.org/plugins/weforms/)
 
-## Run the build process
+---
 
+## 1. Merge Branches
+
+All work should be on a feature/fix branch, submitted via pull request, and merged into `master` before releasing.
+
+> If releasing a hotfix ahead of pending `master` changes, tag the patch branch directly, then merge it into `master` afterward.
+
+---
+
+## 2. Bump Version and Changelog
+
+Update the version number and changelog in **all three of these files**:
+
+| File | What to update |
+|---|---|
+| `weforms.php` | `Version:` header (line ~8) and `$this->version` property |
+| `readme.txt` | `Stable tag:` header and add new entry under `== Changelog ==` |
+| `package.json` | `"version"` field |
+
+---
+
+## 3. Install Build Dependencies
+
+The grunt build tools are not committed to the repo and must be installed locally before building. Run this from the plugin root:
+
+```bash
+yarn install --ignore-optional
 ```
-[ferris@bueller weforms](master)$ grunt release
+
+> This is required every time you work in a fresh checkout. If `node_modules/` already exists and is up to date, you can skip this step.
+
+---
+
+## 4. Run the Build
+
+```bash
+npx grunt release
 ```
 
+This will:
+- Update the POT language file
+- Regenerate `README.md` from `readme.txt`
+- Transpile, concatenate, and minify all JS assets
+
+---
+
+## 5. Commit the Build
+
+```bash
+git commit -am 'Build for release'
 ```
-[ferris@bueller weforms](master)$ git commit -am 'Build for release'
+
+---
+
+## 6. Test the Release
+
+Before tagging, verify the plugin works correctly with `SCRIPT_DEBUG` set to `false` in `wp-config.php`:
+
+```php
+define( 'SCRIPT_DEBUG', false );
 ```
-## Testing Release
-Once all branches are merged and release zips are created via grunt, test to make sure major functionality of the plugin is working such as submitting, editing, and creating forms. These tests should be done with script debug set to false. This will ensure that all files were concatenated and minified correctly and are working.
 
-## Tag the release
+Test that the following work correctly (these exercise the minified/concatenated files):
+- Creating a form
+- Editing a form
+- Submitting a form
 
-Create a new tag of the master (or other) branch using the new version number, and push it up to GitHub.
+---
 
-## Publish in the WordPress.org directory
+## 7. Tag the Release
 
-In order to publish to the WordPress SVN repository, you must have valid credentials to authenticate and write to the repository.
+Once testing passes, create and push the version tag (replace `1.x.x` with the actual version, e.g. `1.6.28`):
 
-The committers are listed in the [Plugin Advanced](https://wordpress.org/plugins/weforms/advanced/) page.
-
-If you do not have a local copy of the SVN repo, then checkout the remote copy using the following commands:
+```bash
+git tag 1.x.x
+git push origin master
+git push origin 1.x.x
 ```
+
+---
+
+## 8. Create the Release Zip
+
+```bash
+npx grunt zip
+```
+
+This creates `build/weforms-v1.x.x.zip`, which is the installable plugin zip distributed via GitHub.
+
+---
+
+## 9. Create the GitHub Release
+
+1. Go to the repository's **Releases** page and create a new release against the tag you just pushed.
+2. Set the title to `Version 1.x.x` and paste in the changelog entry from `readme.txt` as the description.
+3. Upload the zip file built in the previous step:
+
+```bash
+gh release upload 1.x.x build/weforms-v1.x.x.zip
+```
+
+---
+
+## 10. Deploy to WordPress.org
+
+If you don't have a local SVN checkout of the plugin, set one up first (one-time step):
+
+```bash
 mkdir -p ~/svn/wp-plugins/weforms
 cd ~/svn/wp-plugins/
 svn checkout https://plugins.svn.wordpress.org/weforms
 ```
 
-1. In SSH, change to your Git repo directory and run the `plugin-deploy.sh` bash script with an optional SVN comment.
-```
-[ferris@bueller weforms](master)$ ./plugin-deploy.sh "Patch release"
+Then run the deploy script from the plugin's git directory:
+
+```bash
+./plugin-deploy.sh "Patch release"
 ```
 
-## Documentation
+This script will:
+- Verify the version in `weforms.php` matches `readme.txt`
+- Sync the git files to the SVN `trunk/`
+- Create a versioned `tags/1.x.x/` copy in SVN
+- Commit everything to WordPress.org — **you will be prompted for your WordPress.org credentials**
 
-1. Update the GitHub release tag to have a description containing the changelog items.
-2. Broadcast an announcement for the release in [The IMH Slack #boldgrid-release channel](https://inmotionhosting.slack.com/archives/C7ZGTET6K).
+> The files listed in `.svnignore` (dev tooling, source files, etc.) are automatically excluded from the SVN commit.
+
+---
+
+## 11. Post-Release
+
+- Broadcast an announcement in [The IMH Slack #boldgrid-release channel](https://inmotionhosting.slack.com/archives/C7ZGTET6K).
 
